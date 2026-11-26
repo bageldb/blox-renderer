@@ -28,9 +28,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@bagelink/blox": "1.20.64",
-    "@bagelink/vue": "1.20.9",
-    "@bagelink/workspace": "1.20.17",
+    "@bagelink/blox": "1.21.47",
+    "@bagelink/vue": "1.21.47",
+    "@bagelink/workspace": "1.21.47",
     "sanitize-html": "^2.18.1",
     "vue-router": "^5.4.0"
   },

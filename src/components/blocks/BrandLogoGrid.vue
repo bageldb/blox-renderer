@@ -10,9 +10,9 @@ defineBlock({
 const props = defineProps<{ title?: string; body?: string; items?: Logo[] }>()
 </script>
 <template>
-	<section class="playworks pw-logos"><div class="partners-sec newhome">
-		<div class="w700"><h3 class="txt90 red">{{ props.title }}</h3><p class="txt18">{{ props.body }}</p></div>
+	<section class="blx-brand-logo-grid">
+		<h3 class="brand-title">{{ props.title }}</h3><p class="brand-body">{{ props.body }}</p>
 		<img v-for="(logo, i) in (props.items || []).filter(item => item.size === 'large')" :key="i" :src="mediaUrl(logo.image)" :alt="logo.name || ''" class="partner-logo big" />
 		<div class="small-logos-wrap"><img v-for="(logo, i) in (props.items || []).filter(item => item.size !== 'large')" :key="i" :src="mediaUrl(logo.image)" :alt="logo.name || ''" class="partner-logo" /></div>
-	</div></section>
+	</section>
 </template>

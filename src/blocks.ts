@@ -7,6 +7,7 @@ import * as FeatureGrid from './components/blocks/FeatureGrid.vue'
 import * as FeatureSplit from './components/blocks/FeatureSplit.vue'
 import * as FormBlock from './components/blocks/FormBlock.vue'
 import * as Hero from './components/blocks/Hero.vue'
+import * as ImageMarquee from './components/blocks/ImageMarquee.vue'
 import * as LogoStrip from './components/blocks/LogoStrip.vue'
 import * as Marquee from './components/blocks/Marquee.vue'
 import * as PageHero from './components/blocks/PageHero.vue'
@@ -20,14 +21,19 @@ import * as StatsBand from './components/blocks/StatsBand.vue'
 import * as Steps from './components/blocks/Steps.vue'
 import * as Tiles from './components/blocks/Tiles.vue'
 import * as Timeline from './components/blocks/Timeline.vue'
+import * as BrandLogoGrid from './components/blocks/BrandLogoGrid.vue'
+import * as EditorialSpotlight from './components/blocks/EditorialSpotlight.vue'
+import * as MediaHero from './components/blocks/MediaHero.vue'
+import * as VideoEmbed from './components/blocks/VideoEmbed.vue'
 
 export type BlockModules = Record<string, Record<string, unknown>>
 
 /** Eager module namespaces retain the named metadata emitted by the Blox Vite transform. */
 export const sharedBlockModules: BlockModules = {
-	ArticleView, Bento, CardGrid, CtaBand, FeatureGrid, FeatureSplit, FormBlock,
-	Hero, LogoStrip, Marquee, PageHero, Pricing, QuoteList, SiteFooter,
-	SiteHeader, SiteTheme, Stage, StatsBand, Steps, Tiles, Timeline,
+	ArticleView, Bento, BrandLogoGrid, CardGrid, CtaBand, EditorialSpotlight,
+	FeatureGrid, FeatureSplit, FormBlock, Hero, ImageMarquee, LogoStrip, Marquee, MediaHero,
+	PageHero, Pricing, QuoteList, SiteFooter, SiteHeader, SiteTheme, Stage,
+	StatsBand, Steps, Tiles, Timeline, VideoEmbed,
 }
 
 export const BLOCK_MODULES_KEY: InjectionKey<BlockModules> = Symbol('blox-renderer:block-modules')

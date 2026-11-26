@@ -4,13 +4,13 @@
 import { createBloxApp } from '@bagelink/blox'
 import { setupSiteApp } from './setup'
 import type { BlockModules } from './blocks'
+import { resolveBloxApiEnv } from './env'
 import { BagelVue, RouterWrapper } from '@bagelink/vue'
 
 import '@bagelink/vue/styles/core.css'
 import '@bagelink/blox/style.css'
 import '@/styles/main.css'
-import '@/styles/playworks.css'
-import '@/styles/playworks-inner.css'
+import '@/styles/blocks.css'
 
 import App from './App.vue'
 import { createRouter } from './router'
@@ -25,7 +25,7 @@ createBloxApp({
 	modules: blocks as Record<string, any>,
 	websiteName,
 	store: websiteName,
-	apiBaseURL: import.meta.env.VITE_BLOX_API_URL ?? '/api',
+	apiBaseURL: resolveBloxApiEnv({ VITE_BLOX_API_URL: import.meta.env.VITE_BLOX_API_URL }).clientApiBase,
 	plugins: [[BagelVue, {}]],
 	globalComponents: { RouterWrapper },
 	setup: (app) => {

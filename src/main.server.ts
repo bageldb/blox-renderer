@@ -5,6 +5,7 @@ import process from 'node:process'
 import { createBloxSSREntry } from '@bagelink/blox/ssg'
 import { setupSiteApp } from './setup'
 import type { BlockModules } from './blocks'
+import { resolveBloxApiEnv } from './env'
 import { BagelVue, RouterWrapper } from '@bagelink/vue'
 import App from './App.vue'
 import { createRouter } from './router'
@@ -12,8 +13,7 @@ import { createRouter } from './router'
 import '@bagelink/vue/styles/core.css'
 import '@bagelink/blox/style.css'
 import '@/styles/main.css'
-import '@/styles/playworks.css'
-import '@/styles/playworks-inner.css'
+import '@/styles/blocks.css'
 
 const blocks = import.meta.glob('./components/blocks/*.vue', { eager: true }) as BlockModules
 
@@ -27,7 +27,7 @@ export const { render, prefetchResolve, configureBuildData } = createBloxSSREntr
 	store: websiteName,
 	locale: 'en',
 	supportedLocales: ['en'],
-	apiBase: process.env.BLOX_API_URL ?? process.env.BAGELINK_API_URL ?? 'https://api.bagel.to',
+	apiBase: resolveBloxApiEnv(process.env).serverApiBase,
 	plugins: [[BagelVue, {}]],
 	globalComponents: { RouterWrapper },
 	setup: (app) => {

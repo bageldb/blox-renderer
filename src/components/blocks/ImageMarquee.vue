@@ -13,11 +13,11 @@ defineBlock({
 const props = defineProps<{ line_one?: Image[]; line_two?: Image[] }>()
 </script>
 <template>
-	<section class="playworks pw-marquee"><div class="scroll-apps">
-		<div v-for="(line, row) in [props.line_one, props.line_two]" :key="row" class="scroll-apps-wrap" :class="{ rev: row === 1 }">
-			<div v-for="copy in 2" :key="copy" class="scroll-apps-track" :aria-hidden="copy === 2 ? true : undefined">
-				<img v-for="(item, i) in line" :key="i" :src="mediaUrl(item.image)" :alt="copy === 2 ? '' : item.alt || ''" class="app-scroll" />
+	<section class="blx-image-marquee">
+		<div v-for="(line, row) in [props.line_one, props.line_two]" :key="row" class="marquee-track" :class="{ rev: row === 1 }">
+			<div v-for="copy in 2" :key="copy" class="marquee-track-group" :aria-hidden="copy === 2 ? true : undefined">
+				<img v-for="(item, i) in line" :key="i" :src="mediaUrl(item.image)" :alt="copy === 2 ? '' : item.alt || ''" class="marquee-img" />
 			</div>
 		</div>
-	</div></section>
+	</section>
 </template>

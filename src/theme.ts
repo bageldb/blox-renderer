@@ -62,6 +62,15 @@ export function themeCss(theme: SiteThemeProps): string {
 		'--bgl-btn-color': theme.btn_ink || '#ffffff',
 		'--bgl-highlight': theme.highlight || theme.accent || '#d95f2b',
 		'--bgl-gradient': theme.gradient || 'none',
+		// Border/divider chrome for blocks, derived from the muted ink at low
+		// alpha so it stays legible on both bg and surface.
+		'--bgl-border': `color-mix(in srgb, ${theme.muted || '#a89c8e'} 45%, transparent)`,
+		// Block media chrome: video scrims stay black in every palette, media
+		// captions invert to white, and the image placeholder mirrors the
+		// legacy Play.Works grey.
+		'--bgl-media-scrim': '#000000',
+		'--bgl-media-ink': '#ffffff',
+		'--bgl-media-placeholder': '#f2f2f2',
 	}
 	return `:root{${Object.entries(vars).map(([key, value]) => `${key}:${value};`).join('')}}`
 }

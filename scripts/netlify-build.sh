@@ -17,8 +17,14 @@ bun run build
 
 # Generate per-site redirects from the build environment. BLOX_API_URL points at
 # this website's own backend (set by the deployment), so a shared renderer repo
-# can serve sites on many projects without a hardcoded proxy target.
+# can serve sites on many projects without a hardcoded proxy target. It is a
+# required deployment variable (see blox.template.json) — fail loudly if absent
+# rather than silently proxying to some other project's backend.
+if [ -z "${BLOX_API_URL:-}" ]; then
+	echo "ERROR: BLOX_API_URL is not set — cannot generate dist/_redirects." >&2
+	exit 1
+fi
 {
-	echo "/api/*  ${BLOX_API_URL:-https://dev-auctentic.bagel.to}/:splat  200"
+	echo "/api/*  ${BLOX_API_URL}/:splat  200"
 	echo "/_blox_preview  /index.html  200"
 } > dist/_redirects

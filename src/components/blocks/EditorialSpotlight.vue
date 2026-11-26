@@ -13,12 +13,16 @@ const props = defineProps<{ items?: Story[]; cta_label?: string; cta_href?: stri
 const index = ref(0)
 const selected = computed(() => props.items?.[index.value])
 const safeHref = (value?: string) => {
-	try { const url = new URL(value || '', 'https://playworks.invalid'); return ['http:', 'https:', 'mailto:', 'tel:'].includes(url.protocol) ? value : undefined } catch { return undefined }
+	// Allow absolute http(s)/mailto/tel links, plus site-relative paths; reject anything else.
+	if (!value) return undefined
+	if (/^(https?:|mailto:|tel:)/i.test(value)) return value
+	if (/^\//.test(value)) return value
+	try { return new URL(value).protocol.startsWith('http') ? value : undefined } catch { return undefined }
 }
 watch(() => props.items?.length, () => { index.value = 0 })
 </script>
 <template>
-	<section class="playworks pw-editorial"><div v-if="selected" class="news-preview-sec">
+	<section class="blx-editorial-spotlight"><div v-if="selected">
 		<div class="news-preview-featured"><Transition name="news-fade" mode="out-in">
 			<div :key="index" class="news-preview-featured-inner">
 				<a :href="safeHref(selected.href)" class="news-preview-img-wrap"><img :src="mediaUrl(selected.image)" :alt="selected.title || ''" class="news-preview-img" /></a>

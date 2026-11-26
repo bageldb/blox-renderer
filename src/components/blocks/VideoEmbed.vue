@@ -12,7 +12,7 @@ const source = computed(() => {
 })
 </script>
 <template>
-	<section class="playworks pw-video"><div class="big-vid-wrap" :class="{ newhome: props.overlap !== 'normal' }"><div class="big-vid">
+	<section class="blx-video-embed" :class="{ 'embed-overlap': props.overlap !== 'normal' }"><div class="big-vid">
 		<iframe v-if="source" :src="source" :title="props.title || 'Video player'" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen />
-	</div></div></section>
+	</div></section>
 </template>
