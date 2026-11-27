@@ -348,6 +348,27 @@ body:has(.stage-poster) .nav-sticky:not(.nav-scrolled) .pair-default {
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
 .stage-aurora .stage-ground > * { position: relative; z-index: 1; }
+.stage-center .stage-ground {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 520px at 50% 12%, color-mix(in srgb, var(--bgl-highlight, var(--bgl-accent)) 45%, transparent), transparent 68%),
+    radial-gradient(700px 420px at 50% 0%, color-mix(in srgb, var(--bgl-primary) 85%, transparent), transparent 75%),
+    var(--bgl-primary);
+  padding: 6rem 0 7rem;
+  text-align: center;
+}
+.stage-center-image {
+  display: block;
+  width: min(340px, 62vw);
+  height: auto;
+  margin: 0 auto 1.75rem;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
+}
+.stage-center .stage-title { font-size: clamp(2.6rem, 5.4vw, 4.4rem); text-align: center; }
+.stage-center .stage-body { margin-inline: auto; text-align: center; }
+.stage-center .flex { justify-content: center; }
 .stage-poster .stage-ground { background: var(--bgl-gradient, var(--bgl-bg)); padding: 7rem 0 3rem; }
 .stage-poster .stage-title { font-size: clamp(3.2rem, 7vw, 6.4rem); font-weight: 800; letter-spacing: -.04em; }
 .stage-split .stage-ground, .stage-editorial .stage-ground { padding: 3.5rem 0 2.5rem; }

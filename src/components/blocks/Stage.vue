@@ -29,6 +29,7 @@ const schema = defineSchema<Props>({
 		{ label: 'Angle', value: 'angle' },
 		{ label: 'Mesh', value: 'mesh' },
 		{ label: 'Aurora', value: 'aurora' },
+		{ label: 'Centered', value: 'center' },
 		{ label: 'Poster', value: 'poster' },
 		{ label: 'Split', value: 'split' },
 		{ label: 'Editorial', value: 'editorial' },
@@ -85,8 +86,9 @@ const light = computed(() => {
 	const tone = (props.tone || '').toLowerCase()
 	if (tone === 'light') return true
 	if (tone === 'ink') return false
-	return ['angle', 'mesh', 'aurora'].includes(treatment.value)
+	return ['angle', 'mesh', 'aurora', 'center'].includes(treatment.value)
 })
+const isCenter = computed(() => treatment.value === 'center')
 const showDash = computed(() => (props.visual || '').toLowerCase() === 'dashboard')
 const bars = [42, 58, 46, 72, 63, 84, 70, 91, 66, 96, 78, 100]
 const nav = [
@@ -122,8 +124,9 @@ const metricList = computed(() => (props.metrics || []).filter((m) => m?.value))
 <template>
 	<section :class="['stage', `stage-${treatment}`, light ? 'stage-light' : '', animClasses]" :style="animStyle">
 		<div class="stage-ground">
-			<div :class="['w-1100px mx-auto px-2 m_px-1', treatment === 'split' || treatment === 'poster' ? 'grid grid-2-col m_grid-wrap-1 gap-3 align-items-center' : 'grid gap-1-5']">
-				<div class="grid gap-1-25 m_justify-items-start" :style="treatment === 'editorial' ? 'max-width: 18em' : 'max-width: 40rem'">
+			<div :class="['w-1100px mx-auto px-2 m_px-1', isCenter ? 'grid justify-items-center text-center' : (treatment === 'split' || treatment === 'poster' ? 'grid grid-2-col m_grid-wrap-1 gap-3 align-items-center' : 'grid gap-1-5')]">
+				<div :class="['grid gap-1-25', isCenter ? 'stage-center-copy justify-items-center' : 'm_justify-items-start']" :style="isCenter ? undefined : (treatment === 'editorial' ? 'max-width: 18em' : 'max-width: 40rem')">
+					<img v-if="isCenter && mediaUrl(props.image)" class="stage-center-image" :src="mediaUrl(props.image)" :alt="props.image_alt || ''" />
 					<p v-if="props.kicker" class="stage-kicker m-0">{{ props.kicker }}</p>
 					<h1 class="stage-title m-0">
 						<template v-for="(part, i) in titleParts" :key="i">
