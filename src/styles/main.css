@@ -356,14 +356,14 @@ body:has(.stage-poster) .nav-sticky:not(.nav-scrolled) .pair-default {
     radial-gradient(900px 520px at 50% 12%, color-mix(in srgb, var(--bgl-highlight, #7dd3fc) 32%, transparent), transparent 68%),
     radial-gradient(700px 420px at 50% 0%, color-mix(in srgb, var(--bgl-bg) 88%, transparent), transparent 75%),
     var(--bgl-bg);
-  padding: 3rem 0 4rem;
+  padding: 1.25rem 0 2.5rem;
   text-align: center;
 }
 .stage-center-image {
   display: block;
-  width: min(250px, 42vw);
+  width: min(150px, 30vw);
   height: auto;
-  margin: 0 auto 1.25rem;
+  margin: 0 auto 0.75rem;
   filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
 }
 .stage-center .stage-title { font-size: clamp(2.6rem, 5.4vw, 4.4rem); text-align: center; }
