@@ -8,6 +8,39 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <title>Bagel site</title>
   <meta name="description" content="A website built with Bagel blocks.">
+  <script>
+  // Screenshot / API-driven preview: a caller can put a compact draft payload in
+  // #blox=<base64url JSON>. The shell re-posts it as BLOX_INIT once PreviewApp is
+  // mounted, so headless browser sessions can render any draft on this single
+  // shared host without the page designer being involved.
+  (() => {
+    if (location.pathname !== '/_blox_preview') return;
+    const match = location.hash.match(/^#blox=([A-Za-z0-9+/=_-]+)$/);
+    if (!match) return;
+    let payload;
+    try {
+      const b64 = match[1].replace(/-/g, '+').replace(/_/g, '/');
+      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      payload = JSON.parse(new TextDecoder().decode(bytes));
+    } catch (error) {
+      console.error('Invalid Blox preview payload', error);
+      return;
+    }
+    let sent = false;
+    const send = () => {
+      if (sent) return;
+      sent = true;
+      window.postMessage({ type: 'BLOX_INIT', page: payload.page, locale: payload.locale || 'en' }, '*');
+      if (payload.globalBlockTypes) {
+        window.postMessage({ type: 'BLOX_SET_GLOBAL_BLOCKS', types: payload.globalBlockTypes }, '*');
+      }
+    };
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'BLOX_READY') send();
+    });
+    setTimeout(send, 1500);
+  })();
+  </script>
 </head>
 <body>
   <div id="app"></div>

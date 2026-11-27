@@ -65,6 +65,9 @@ export function themeCss(theme: SiteThemeProps): string {
 		// Border/divider chrome for blocks, derived from the muted ink at low
 		// alpha so it stays legible on both bg and surface.
 		'--bgl-border': `color-mix(in srgb, ${theme.muted || '#a89c8e'} 45%, transparent)`,
+		// main.css consumed --bgl-border-color while the theme only emitted
+		// --bgl-border, so themed panels kept the hardcoded default divider.
+		'--bgl-border-color': `color-mix(in srgb, ${theme.muted || '#a89c8e'} 45%, transparent)`,
 		// Block media chrome: video scrims stay black in every palette, media
 		// captions invert to white, and the image placeholder mirrors the
 		// legacy Play.Works grey.

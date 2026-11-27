@@ -25,6 +25,7 @@ import * as BrandLogoGrid from './components/blocks/BrandLogoGrid.vue'
 import * as EditorialSpotlight from './components/blocks/EditorialSpotlight.vue'
 import * as MediaHero from './components/blocks/MediaHero.vue'
 import * as VideoEmbed from './components/blocks/VideoEmbed.vue'
+import { customBlockModules } from './generated/custom/index'
 
 export type BlockModules = Record<string, Record<string, unknown>>
 
@@ -34,6 +35,7 @@ export const sharedBlockModules: BlockModules = {
 	FeatureGrid, FeatureSplit, FormBlock, Hero, ImageMarquee, LogoStrip, Marquee, MediaHero,
 	PageHero, Pricing, QuoteList, SiteFooter, SiteHeader, SiteTheme, Stage,
 	StatsBand, Steps, Tiles, Timeline, VideoEmbed,
+	...customBlockModules,
 }
 
 export const BLOCK_MODULES_KEY: InjectionKey<BlockModules> = Symbol('blox-renderer:block-modules')

@@ -139,10 +139,30 @@ function blockNavigation(event: MouseEvent) {
 	if (anchor && (anchor.getAttribute('href') || anchor.hasAttribute('target'))) event.preventDefault()
 }
 
+/** API-driven screenshots carry the draft page in a URL fragment. */
+function initFromFragment() {
+	const hash = window.location.hash
+	if (!hash.startsWith('#blox=')) return
+	try {
+		let encoded = hash.slice(6).replace(/-/g, '+').replace(/_/g, '/')
+		encoded += '='.repeat((4 - (encoded.length % 4)) % 4)
+		const bytes = Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0))
+		const payload = JSON.parse(new TextDecoder().decode(bytes))
+		blocks.value = payload.page?.page?.content?.blocks ?? []
+		contexts.value = payload.page?.contexts ?? {}
+		globalBlockTypes.value = payload.globalBlockTypes ?? []
+		setLocale(payload.locale ?? 'en')
+		runtimeLoading.value = false
+	} catch (error) {
+		console.warn('Invalid blox preview fragment', error)
+	}
+}
+
 let heightObserver: ResizeObserver | null = null
 let stopReady: (() => void) | undefined
 
 onMounted(() => {
+	initFromFragment()
 	window.addEventListener('message', onMessage)
 	document.addEventListener('click', blockNavigation, true)
 	document.addEventListener('submit', (event) => event.preventDefault(), true)

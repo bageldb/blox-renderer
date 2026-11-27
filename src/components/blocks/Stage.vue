@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { defineBlock } from '@bagelink/blox'
+import { defineBlock, animationSchema, useBloxAnimation, type BloxAnimationConfig } from '@bagelink/blox'
 import { Btn, Icon, defineSchema, $ } from '@bagelink/vue'
 import { imageField, mediaUrl } from '../../media'
 
 interface Metric { label?: string; value?: string; delta?: string }
 interface Chip { text?: string }
-interface Props {
+interface Props extends BloxAnimationConfig {
 	treatment?: string
 	tone?: string
 	kicker?: string
@@ -24,9 +24,11 @@ interface Props {
 }
 
 const schema = defineSchema<Props>({
+	...animationSchema(),
 	treatment: $.select('Treatment', [
 		{ label: 'Angle', value: 'angle' },
 		{ label: 'Mesh', value: 'mesh' },
+		{ label: 'Aurora', value: 'aurora' },
 		{ label: 'Poster', value: 'poster' },
 		{ label: 'Split', value: 'split' },
 		{ label: 'Editorial', value: 'editorial' },
@@ -76,13 +78,14 @@ const props = withDefaults(defineProps<Props>(), {
 	chips: () => [],
 	metrics: () => [],
 })
+const { style: animStyle, classes: animClasses } = useBloxAnimation(props)
 
 const treatment = computed(() => (props.treatment || 'angle').toLowerCase())
 const light = computed(() => {
 	const tone = (props.tone || '').toLowerCase()
 	if (tone === 'light') return true
 	if (tone === 'ink') return false
-	return treatment.value === 'angle' || treatment.value === 'mesh'
+	return ['angle', 'mesh', 'aurora'].includes(treatment.value)
 })
 const showDash = computed(() => (props.visual || '').toLowerCase() === 'dashboard')
 const bars = [42, 58, 46, 72, 63, 84, 70, 91, 66, 96, 78, 100]
@@ -117,7 +120,7 @@ const metricList = computed(() => (props.metrics || []).filter((m) => m?.value))
 </script>
 
 <template>
-	<section :class="['stage', `stage-${treatment}`, light ? 'stage-light' : '']">
+	<section :class="['stage', `stage-${treatment}`, light ? 'stage-light' : '', animClasses]" :style="animStyle">
 		<div class="stage-ground">
 			<div :class="['w-1100px mx-auto px-2 m_px-1', treatment === 'split' || treatment === 'poster' ? 'grid grid-2-col m_grid-wrap-1 gap-3 align-items-center' : 'grid gap-1-5']">
 				<div class="grid gap-1-25 m_justify-items-start" :style="treatment === 'editorial' ? 'max-width: 18em' : 'max-width: 40rem'">

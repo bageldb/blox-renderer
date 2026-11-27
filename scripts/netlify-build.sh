@@ -13,6 +13,7 @@ if [ -z "${INCOMING_HOOK_BODY:-}" ]; then
 	export INCOMING_HOOK_BODY
 fi
 
+bun scripts/materialize-custom-blocks.mjs
 bun run build
 
 # Generate per-site redirects from the build environment. BLOX_API_URL points at
@@ -27,4 +28,5 @@ fi
 {
 	echo "/api/*  ${BLOX_API_URL}/:splat  200"
 	echo "/_blox_preview  /index.html  200"
+	echo "/demo-v2.html  /demo-v2.html  200"
 } > dist/_redirects

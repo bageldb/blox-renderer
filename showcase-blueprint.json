@@ -1,0 +1,512 @@
+{
+  "name": "Lumen Atelier",
+  "store": "lumen-atelier",
+  "default_locale": "en",
+  "seo": {
+    "meta_title": "Lumen Atelier \u2014 Design studios, engineered beautifully",
+    "meta_description": "Lumen Atelier is a digital design studio pairing editorial typography with engineered performance. Built A to Z by the Bagel agent on the unified Blox system."
+  },
+  "global_blocks": [
+    {
+      "type": "SiteTheme",
+      "props": {
+        "accent": "#0a84ff",
+        "bg": "#faf8f4",
+        "ink": "#141414",
+        "muted": "#6b675f",
+        "surface": "#ffffff",
+        "surface_ink": "#141414",
+        "font_display": "Fraunces",
+        "font_body": "Inter",
+        "radius": "14px",
+        "gradient": "linear-gradient(135deg, #0a84ff 0%, #6d4aff 60%, #ff5da2 100%)",
+        "highlight": "#ff5da2",
+        "btn": "#141414",
+        "btn_ink": "#ffffff",
+        "header": "solid"
+      }
+    },
+    {
+      "type": "SiteHeader",
+      "props": {
+        "brand": "Lumen Atelier",
+        "links": [
+          {
+            "label": "Work",
+            "to": "/work"
+          },
+          {
+            "label": "Studio",
+            "to": "/studio"
+          },
+          {
+            "label": "Journal",
+            "to": "/journal"
+          },
+          {
+            "label": "Pricing",
+            "to": "/pricing"
+          }
+        ],
+        "cta_label": "Start a project",
+        "cta_href": "/contact"
+      }
+    },
+    {
+      "type": "SiteFooter",
+      "props": {
+        "brand": "Lumen Atelier",
+        "note": "Built end-to-end by an AI agent on the Bagel Blox system \u2014 blueprint, theme, content, deploy. One renderer, twenty-six blocks, infinite sites.",
+        "columns": [
+          {
+            "title": "Studio",
+            "links": [
+              {
+                "label": "Work",
+                "to": "/work"
+              },
+              {
+                "label": "About",
+                "to": "/studio"
+              },
+              {
+                "label": "Journal",
+                "to": "/journal"
+              }
+            ]
+          },
+          {
+            "title": "Engage",
+            "links": [
+              {
+                "label": "Pricing",
+                "to": "/pricing"
+              },
+              {
+                "label": "Start a project",
+                "to": "/contact"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Lumen Atelier \u2014 Design studios, engineered beautifully",
+      "meta_title": "Lumen Atelier \u2014 Design studios, engineered beautifully",
+      "meta_description": "A digital design studio pairing editorial typography with engineered performance. Built A to Z by the Bagel agent on the unified Blox system.",
+      "blocks": [
+        {
+          "type": "Hero",
+          "props": {
+            "variant": "typographic",
+            "kicker": "Digital design studio",
+            "title": "Websites with the soul of print and the speed of engineering.",
+            "body": "Lumen Atelier pairs editorial typography with measured performance budgets. Every page we ship is prerendered, tokenized, and beautiful on every screen.",
+            "cta_label": "See our work",
+            "cta_href": "/work",
+            "cta2_label": "Our philosophy",
+            "cta2_href": "/studio"
+          }
+        },
+        {
+          "type": "Marquee",
+          "props": {
+            "items": [
+              {
+                "text": "Editorial typography"
+              },
+              {
+                "text": "Prerendered performance"
+              },
+              {
+                "text": "Design tokens"
+              },
+              {
+                "text": "26-block system"
+              },
+              {
+                "text": "Google Fonts, dynamically loaded"
+              },
+              {
+                "text": "Zero-access theming"
+              }
+            ],
+            "speed": "26"
+          }
+        },
+        {
+          "type": "Bento",
+          "props": {
+            "kicker": "Capabilities",
+            "title": "One system, every surface",
+            "body": "A single 26-block starter composes into distinct, memorable sites \u2014 themed per-brand with tokens and typography, never templates twice alike.",
+            "columns": "3",
+            "items": [
+              {
+                "title": "Brand systems",
+                "text": "Palettes, type pairings, radii and gradients expressed as design tokens that cascade through every block.",
+                "span": "wide"
+              },
+              {
+                "title": "Editorial layouts",
+                "text": "Magazine-grade grids: Bentos, feature splits, timelines and article views."
+              },
+              {
+                "title": "Performance budgets",
+                "text": "Static-first prerender, one script, subset icons, fonts loaded on demand."
+              },
+              {
+                "title": "Motion with restraint",
+                "text": "Parameterized entrance animations that respect reduced-motion.",
+                "span": "lg"
+              },
+              {
+                "title": "Multi-locale",
+                "text": "Locale routing and hreflang baked into the renderer."
+              }
+            ]
+          }
+        },
+        {
+          "type": "StatsBand",
+          "props": {
+            "variant": "band",
+            "items": [
+              {
+                "value": "15+",
+                "label": "sites on one renderer"
+              },
+              {
+                "value": "26",
+                "label": "composable blocks"
+              },
+              {
+                "value": "~20KB",
+                "label": "median page weight"
+              },
+              {
+                "value": "A\u2192Z",
+                "label": "agent-built, no hand-coding"
+              }
+            ]
+          }
+        },
+        {
+          "type": "FeatureSplit",
+          "props": {
+            "kicker": "Method",
+            "title": "Tokens in, artistry out",
+            "items": [
+              {
+                "title": "Choose a palette and type pairing",
+                "text": "SiteTheme maps accent, ground, ink, muted, surface, radius and gradient into CSS variables every block consumes \u2014 swap the theme, transform the site.",
+                "flip": "no"
+              },
+              {
+                "title": "Compose from the shared catalog",
+                "text": "Heroes, Bentos, pricing tables, timelines, quotes and steps \u2014 the same 26 blocks every Bagel site shares, composed uniquely each time.",
+                "flip": "yes"
+              }
+            ]
+          }
+        },
+        {
+          "type": "QuoteList",
+          "props": {
+            "kicker": "Kind words",
+            "title": "Clients on the craft",
+            "items": [
+              {
+                "quote": "They shipped our whole brand site in an afternoon \u2014 and it looks like it took a magazine a month.",
+                "name": "Maya Linden",
+                "detail": "Founder, Fieldnotes"
+              },
+              {
+                "quote": "The design system discipline shows. Every page feels inevitable.",
+                "name": "Tom\u00e1s Reyes",
+                "detail": "CTO, Northbeam Labs"
+              }
+            ]
+          }
+        },
+        {
+          "type": "CtaBand",
+          "props": {
+            "title": "Have something worth building beautifully?",
+            "body": "Tell us about the project \u2014 we'll bring the tokens.",
+            "cta_label": "Start a project",
+            "cta_href": "/contact"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "work",
+      "title": "Work \u2014 Lumen Atelier",
+      "meta_title": "Selected work \u2014 Lumen Atelier",
+      "meta_description": "Selected projects from Lumen Atelier: brand sites, editorial platforms and product launches.",
+      "blocks": [
+        {
+          "type": "PageHero",
+          "props": {
+            "heading": "Selected work",
+            "lead": "A decade of shipping brands into browsers \u2014 here are the projects we're proudest of."
+          }
+        },
+        {
+          "type": "CardGrid",
+          "props": {
+            "kicker": "2024 \u2014 2026",
+            "title": "Recent projects",
+            "items": [
+              {
+                "title": "Fieldnotes",
+                "text": "An indie travel journal rebuilt as a fast, monochrome editorial site with custom serif display type.",
+                "meta": "Brand site \u00b7 2026"
+              },
+              {
+                "title": "Northbeam Labs",
+                "text": "Developer-facing product site with interactive pricing and docs-first IA.",
+                "meta": "Product \u00b7 2025"
+              },
+              {
+                "title": "Meridian Private Bank",
+                "text": "Trust-forward wealth brand: quiet palette, generous whitespace, restrained motion.",
+                "meta": "Finance \u00b7 2025"
+              },
+              {
+                "title": "Feu",
+                "text": "Wood-fire restaurant with cinematic dark theming and seasonal menus.",
+                "meta": "Hospitality \u00b7 2024"
+              }
+            ]
+          }
+        },
+        {
+          "type": "Steps",
+          "props": {
+            "kicker": "Process",
+            "title": "How a project runs",
+            "items": [
+              {
+                "title": "Discover",
+                "text": "Positioning, audience, and the one thing the site must say.",
+                "icon": "search"
+              },
+              {
+                "title": "Theme",
+                "text": "Palette, type pairing and tokens \u2014 the brand becomes CSS variables.",
+                "icon": "palette"
+              },
+              {
+                "title": "Compose",
+                "text": "Blocks arranged into pages; custom sections where the story demands it.",
+                "icon": "dashboard"
+              },
+              {
+                "title": "Ship",
+                "text": "Prerendered, tokenized, deployed to the edge \u2014 usually inside a week.",
+                "icon": "rocket_launch"
+              }
+            ]
+          }
+        },
+        {
+          "type": "CtaBand",
+          "props": {
+            "title": "Your project could be next",
+            "body": "We take on six engagements a year.",
+            "cta_label": "Enquire",
+            "cta_href": "/contact"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "studio",
+      "title": "Studio \u2014 Lumen Atelier",
+      "meta_title": "The studio \u2014 Lumen Atelier",
+      "meta_description": "Lumen Atelier is a small studio with strong opinions about typography, performance and restraint.",
+      "blocks": [
+        {
+          "type": "PageHero",
+          "props": {
+            "heading": "The studio",
+            "lead": "Small by intention. We believe restraint is the hardest-working tool in design."
+          }
+        },
+        {
+          "type": "Timeline",
+          "props": {
+            "kicker": "History",
+            "title": "A short timeline",
+            "items": [
+              {
+                "title": "2016 \u2014 Founding",
+                "text": "Two designers, one shared conviction: print-grade typography belongs on the web."
+              },
+              {
+                "title": "2019 \u2014 Systems turn",
+                "text": "We stopped decorating pages and started encoding taste as design tokens."
+              },
+              {
+                "title": "2022 \u2014 Performance standard",
+                "text": "Every engagement ships under a strict performance budget. No exceptions."
+              },
+              {
+                "title": "2026 \u2014 Agent-era",
+                "text": "Our token system became the foundation of a site builder agents compose A to Z."
+              }
+            ]
+          }
+        },
+        {
+          "type": "QuoteList",
+          "props": {
+            "kicker": "Ethos",
+            "title": "What we believe",
+            "items": [
+              {
+                "quote": "Typography is the interface. Everything else is furniture.",
+                "name": "Principle 01",
+                "detail": ""
+              },
+              {
+                "quote": "A fast site is a beautiful site. Beauty that loads slowly is sculpture, not design.",
+                "name": "Principle 02",
+                "detail": ""
+              },
+              {
+                "quote": "Systems set you free: constrain the tokens, unleash the composition.",
+                "name": "Principle 03",
+                "detail": ""
+              }
+            ]
+          }
+        },
+        {
+          "type": "Pricing",
+          "props": {
+            "kicker": "Engagements",
+            "title": "Ways to work with us",
+            "items": [
+              {
+                "name": "Sprint",
+                "price": "$6k",
+                "period": "one week",
+                "text": "One page, full theme, shipped. For launches that can't wait.",
+                "features": [
+                  {
+                    "text": "Single page"
+                  },
+                  {
+                    "text": "Full token theme"
+                  },
+                  {
+                    "text": "Deploy + domain"
+                  }
+                ],
+                "cta_label": "Book a sprint",
+                "cta_href": "/contact",
+                "featured": "no"
+              },
+              {
+                "name": "Signature",
+                "price": "$18k",
+                "period": "three weeks",
+                "text": "Five-page brand site with editorial art direction.",
+                "features": [
+                  {
+                    "text": "Up to five pages"
+                  },
+                  {
+                    "text": "Custom type pairing"
+                  },
+                  {
+                    "text": "Motion design"
+                  },
+                  {
+                    "text": "Two revision rounds"
+                  }
+                ],
+                "cta_label": "Book signature",
+                "cta_href": "/contact",
+                "featured": "yes"
+              },
+              {
+                "name": "Partner",
+                "price": "Retainer",
+                "period": "quarterly",
+                "text": "Ongoing design partnership across product and marketing.",
+                "features": [
+                  {
+                    "text": "Continuous iterations"
+                  },
+                  {
+                    "text": "Design system stewardship"
+                  }
+                ],
+                "cta_label": "Talk to us",
+                "cta_href": "/contact",
+                "featured": "no"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "title": "Contact \u2014 Lumen Atelier",
+      "meta_title": "Start a project \u2014 Lumen Atelier",
+      "meta_description": "Tell Lumen Atelier about your project.",
+      "blocks": [
+        {
+          "type": "PageHero",
+          "props": {
+            "heading": "Start a project",
+            "lead": "Six engagements a year. Tell us yours."
+          }
+        },
+        {
+          "type": "FormBlock",
+          "props": {
+            "kicker": "New business",
+            "title": "Say hello",
+            "body": "Share a few details and we'll reply within two working days.",
+            "form_name": "contact",
+            "submit_label": "Send inquiry",
+            "success_message": "Thank you \u2014 we'll be in touch shortly.",
+            "fields": [
+              {
+                "name": "name",
+                "title": "Your name",
+                "kind": "text",
+                "required": true,
+                "options": []
+              },
+              {
+                "name": "email",
+                "title": "Email",
+                "kind": "email",
+                "required": true,
+                "options": []
+              },
+              {
+                "name": "project",
+                "title": "About the project",
+                "kind": "textarea",
+                "required": false,
+                "options": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

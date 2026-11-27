@@ -9,6 +9,7 @@ import { BagelVue, RouterWrapper } from '@bagelink/vue'
 
 import '@bagelink/vue/styles/core.css'
 import '@bagelink/blox/style.css'
+import '@bagelink/blox/animation.css'
 import '@/styles/main.css'
 import '@/styles/blocks.css'
 

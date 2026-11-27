@@ -1,0 +1,3 @@
+// Overwritten at build time by scripts/materialize-custom-blocks.mjs.
+// The committed stub keeps local builds working without a Blox build grant.
+export const customBlockModules: Record<string, Record<string, unknown>> = {}

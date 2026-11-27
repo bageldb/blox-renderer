@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { defineBlock } from '@bagelink/blox'
+import { defineBlock, animationSchema, useBloxAnimation, type BloxAnimationConfig } from '@bagelink/blox'
 import { Icon, defineSchema, $ } from '@bagelink/vue'
 
 interface Item { title?: string; text?: string; icon?: string; tone?: string; href?: string }
-interface Props { kicker?: string; title?: string; body?: string; columns?: string; items?: Item[] }
+interface Props extends BloxAnimationConfig { kicker?: string; title?: string; body?: string; columns?: string; items?: Item[] }
 
 const schema = defineSchema<Props>({
+	...animationSchema(),
 	kicker: $.text('Kicker'),
 	title: $.text('Title'),
 	body: $.textarea('Text'),
@@ -41,6 +42,7 @@ defineBlock({
 })
 
 const props = withDefaults(defineProps<Props>(), { columns: '3', items: () => [] })
+const { style: animStyle, classes: animClasses } = useBloxAnimation(props)
 const tones = new Set(['violet', 'blue', 'cyan', 'orange', 'green', 'yellow', 'ink', 'pink', 'paper'])
 
 function tone(item: Item): string {
@@ -50,7 +52,7 @@ function tone(item: Item): string {
 </script>
 
 <template>
-	<section class="px-2 m_px-1 py-4">
+	<section :class="['px-2 m_px-1 py-4', animClasses]" :style="animStyle">
 		<div class="w-1100px mx-auto">
 			<p v-if="props.kicker" class="txt12 uppercase tracking-wider quiet m-0 mb-1">{{ props.kicker }}</p>
 			<h2 v-if="props.title" class="txt-36 line-height-11 m-0">{{ props.title }}</h2>

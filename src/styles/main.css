@@ -320,6 +320,29 @@ body:has(.stage-poster) .nav-sticky:not(.nav-scrolled) .pair-default {
     var(--bgl-bg);
   padding: 7.5rem 0 4rem;
 }
+.stage-aurora .stage-ground {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 78% 8%, color-mix(in srgb, var(--bgl-highlight) 60%, transparent), transparent 68%),
+    radial-gradient(760px 420px at 10% 88%, color-mix(in srgb, var(--bgl-primary) 55%, transparent), transparent 72%),
+    radial-gradient(620px 340px at 94% 92%, color-mix(in srgb, var(--bgl-btn-bg) 45%, transparent), transparent 70%),
+    var(--bgl-primary);
+  padding: 8rem 0 7rem;
+}
+.stage-aurora .stage-ground::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+.stage-aurora .stage-ground > * { position: relative; z-index: 1; }
 .stage-poster .stage-ground { background: var(--bgl-gradient, var(--bgl-bg)); padding: 7rem 0 3rem; }
 .stage-poster .stage-title { font-size: clamp(3.2rem, 7vw, 6.4rem); font-weight: 800; letter-spacing: -.04em; }
 .stage-split .stage-ground, .stage-editorial .stage-ground { padding: 3.5rem 0 2.5rem; }

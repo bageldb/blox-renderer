@@ -1,0 +1,168 @@
+{
+  "name": "Blox Design Preview",
+  "store": "blox-design-preview",
+  "default_locale": "en",
+  "seo": {
+    "meta_title": "Blox \u2014 better blocks, by design",
+    "meta_description": "A preview of the upgraded renderer: aurora Stage, card FeatureGrid and themed CtaBand."
+  },
+  "global_blocks": [
+    {
+      "type": "SiteTheme",
+      "props": {
+        "accent": "#4f46e5",
+        "bg": "#f7f6f3",
+        "ink": "#151311",
+        "muted": "#6b675f",
+        "surface": "#ffffff",
+        "surface_ink": "#151311",
+        "font_display": "Inter",
+        "font_body": "Inter",
+        "radius": "14px",
+        "gradient": "linear-gradient(135deg, #0a84ff 0%, #6d4aff 60%, #ff5da2 100%)",
+        "highlight": "#7c3aed",
+        "btn": "#151311",
+        "btn_ink": "#ffffff",
+        "header": "solid",
+        "preset": "startup"
+      }
+    },
+    {
+      "type": "SiteHeader",
+      "props": {
+        "brand": "Lumen Atelier",
+        "links": [
+          {
+            "label": "Work",
+            "to": "/work"
+          },
+          {
+            "label": "Studio",
+            "to": "/studio"
+          },
+          {
+            "label": "Journal",
+            "to": "/journal"
+          },
+          {
+            "label": "Pricing",
+            "to": "/pricing"
+          }
+        ],
+        "cta_label": "Start a project",
+        "cta_href": "/contact"
+      }
+    },
+    {
+      "type": "SiteFooter",
+      "props": {
+        "brand": "Lumen Atelier",
+        "note": "Built end-to-end by an AI agent on the Bagel Blox system \u2014 blueprint, theme, content, deploy. One renderer, twenty-six blocks, infinite sites.",
+        "columns": [
+          {
+            "title": "Studio",
+            "links": [
+              {
+                "label": "Work",
+                "to": "/work"
+              },
+              {
+                "label": "About",
+                "to": "/studio"
+              },
+              {
+                "label": "Journal",
+                "to": "/journal"
+              }
+            ]
+          },
+          {
+            "title": "Engage",
+            "links": [
+              {
+                "label": "Pricing",
+                "to": "/pricing"
+              },
+              {
+                "label": "Start a project",
+                "to": "/contact"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Blox Design Preview",
+      "meta_title": "Blox \u2014 better blocks, by design",
+      "blocks": [
+        {
+          "type": "Stage",
+          "props": {
+            "treatment": "aurora",
+            "kicker": "The new block system",
+            "title": "Beautiful websites, built end to end.",
+            "body": "One shared renderer, themed components and an agent that can ship the whole thing.",
+            "cta_label": "See the system",
+            "cta_href": "#system",
+            "chips": [
+              {
+                "text": "26 blocks"
+              },
+              {
+                "text": "Theme presets"
+              },
+              {
+                "text": "Custom Vue escape hatch"
+              }
+            ],
+            "animation_variant": "rise",
+            "animation_stagger_ms": 80
+          }
+        },
+        {
+          "type": "FeatureGrid",
+          "props": {
+            "kicker": "Designed to compose",
+            "title": "Better blocks, better sites",
+            "body": "Every block reads the site theme and supports the same animation vocabulary.",
+            "columns": "3",
+            "presentation": "cards",
+            "items": [
+              {
+                "title": "Aurora Stage",
+                "text": "Layered theme-derived gradients with a fine grid \u2014 no muddy stock gradients.",
+                "icon": "auto_awesome"
+              },
+              {
+                "title": "Card features",
+                "text": "Scannable themed cards with consistent borders, radii and surface ink.",
+                "icon": "grid_view"
+              },
+              {
+                "title": "High-contrast CTA",
+                "text": "A themed button on a contrast surface instead of a dark button on accent.",
+                "icon": "ads_click"
+              }
+            ],
+            "animation_variant": "rise",
+            "animation_stagger_ms": 90
+          }
+        },
+        {
+          "type": "CtaBand",
+          "props": {
+            "tone": "surface",
+            "title": "Give the agent the whole system",
+            "body": "Build, preview and publish from one place.",
+            "cta_label": "Start building",
+            "cta_href": "#system"
+          }
+        }
+      ]
+    }
+  ]
+}

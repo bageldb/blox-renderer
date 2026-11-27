@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { defineBlock } from '@bagelink/blox'
+import { defineBlock, animationSchema, useBloxAnimation, type BloxAnimationConfig } from '@bagelink/blox'
 import { Btn, defineSchema, $ } from '@bagelink/vue'
 import { imageField, mediaUrl } from '../../media'
 
-interface Props {
+interface Props extends BloxAnimationConfig {
 	variant?: 'fullbleed' | 'split' | 'typographic'
 	kicker?: string
 	title?: string
@@ -17,6 +17,7 @@ interface Props {
 }
 
 const schema = defineSchema<Props>({
+	...animationSchema(),
 	variant: $.select('Variant', [
 		{ label: 'Full bleed', value: 'fullbleed' },
 		{ label: 'Split', value: 'split' },
@@ -45,9 +46,11 @@ defineBlock({
 })
 
 const props = withDefaults(defineProps<Props>(), { variant: 'fullbleed' })
+const { style: animStyle, classes: animClasses } = useBloxAnimation(props)
 </script>
 
 <template>
+	<div :class="animClasses" :style="animStyle">
 	<!-- Full-bleed image + gradient overlay -->
 	<section
 		v-if="props.variant === 'fullbleed'"
@@ -97,4 +100,5 @@ const props = withDefaults(defineProps<Props>(), { variant: 'fullbleed' })
 			</div>
 		</div>
 	</section>
+	</div>
 </template>

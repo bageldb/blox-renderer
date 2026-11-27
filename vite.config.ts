@@ -6,7 +6,13 @@ import workspace from './bgl.config'
 
 export default defineConfig(({ isSsrBuild }) => ({
 	plugins: [
-		...bloxPlugin({ ssr: true, emitManifest: true }),
+		...bloxPlugin({
+			ssr: true,
+			emitManifest: true,
+			// CMS-authored raw blocks live outside components/blocks; the
+			// manifest must describe them too so agents can use them.
+			manifestGlob: './src/{components/blocks,generated/custom}/*.vue',
+		}),
 		vue(),
 		bagelink({ workspace }),
 	],
