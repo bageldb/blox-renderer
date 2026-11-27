@@ -55,7 +55,7 @@ const { style: animStyle, classes: animClasses } = useBloxAnimation(props)
 	<section
 		v-if="props.variant === 'fullbleed'"
 		class="hero-overlay"
-		:style="mediaUrl(props.image) ? `background-image: linear-gradient(180deg, rgba(20,16,12,.2), rgba(20,16,12,.72)), url(${mediaUrl(props.image)})` : undefined"
+		:style="mediaUrl(props.image) ? `background-image: linear-gradient(180deg, rgba(20,16,12,.42), rgba(20,16,12,.84)), url(${mediaUrl(props.image)})` : undefined"
 	>
 		<div class="w-1100px mx-auto px-2 m_px-1 grid align-items-end" style="min-height: 82vh; padding-block: 5rem">
 			<div class="color-white keep-white grid gap-1-5 m_justify-items-start" style="max-width: 42rem">

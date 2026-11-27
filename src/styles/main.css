@@ -273,6 +273,11 @@ img.photo {
   background-size: cover;
   background-position: center;
 }
+/* Bright stock photography still washed out white hero copy on several sites. */
+.hero-overlay .display,
+.hero-overlay p {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.38);
+}
 
 .stats-plain { background: transparent; color: inherit; }
 .stats-plain .display { font-size: clamp(2.6rem, 5vw, 4.2rem); }
