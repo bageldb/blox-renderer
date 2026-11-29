@@ -9,6 +9,8 @@ export interface SiteThemeProps {
 	surface_ink?: string
 	font_display?: string
 	font_body?: string
+	font_display_weight?: string
+	font_body_weight?: string
 	radius?: string
 	gradient?: string
 	highlight?: string
@@ -53,6 +55,8 @@ export function themeCss(theme: SiteThemeProps): string {
 		'--bgl-muted': theme.muted || '#a89c8e',
 		'--bgl-font-display': theme.font_display || "'Fraunces', Georgia, serif",
 		'--bgl-font': theme.font_body || "'Hanken Grotesk', system-ui, sans-serif",
+		'--bgl-font-display-weight': theme.font_display_weight || '650',
+		'--bgl-font-body-weight': theme.font_body_weight || '400',
 		'--bgl-surface': theme.surface || '#201a16',
 		'--bgl-surface-ink': theme.surface_ink || '#f4ede2',
 		'--bgl-card-border-radius': theme.radius || '20px',
