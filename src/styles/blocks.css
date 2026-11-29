@@ -24,6 +24,11 @@
 .blx-video-embed.embed-overlap { margin-top: -10rem; }
 .blx-video-embed .big-vid { position: relative; margin: 30px auto; padding-top: 56.25%; }
 .blx-video-embed .big-vid iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 10px; }
+.blx-video-embed.ratio-4-3 .big-vid { padding-top: 75%; }
+.blx-video-embed.ratio-1-1 .big-vid { padding-top: 100%; }
+.blx-video-embed.ratio-9-16 .big-vid { padding-top: 177.78%; }
+.blx-video-embed.ratio-9-16 { max-width: 420px; }
+.blx-spacing { position: relative; }
 
 .blx-editorial-spotlight { max-width: 1170px; width: 90%; margin: 70px auto 0; }
 .blx-editorial-spotlight .news-preview-featured-inner { display: flex; align-items: flex-start; gap: 40px; }

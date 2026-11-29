@@ -1,4 +1,6 @@
 import { defineConfig } from 'vite'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import vue from '@vitejs/plugin-vue'
 import { bloxPlugin } from '@bagelink/blox/vite'
 import { bagelink } from '@bagelink/workspace/vite'
@@ -13,6 +15,34 @@ export default defineConfig(({ isSsrBuild }) => ({
 			// manifest must describe them too so agents can use them.
 			manifestGlob: './src/{components/blocks,generated/custom}/*.vue',
 		}),
+		{
+			// Shared spacing is applied by the block wrapper, so declare it on
+			// every published block rather than in each component schema.
+			name: 'blox-spacing-manifest',
+			apply: 'build' as const,
+			closeBundle() {
+				if (isSsrBuild) return
+				const file = resolve(process.cwd(), 'dist/.blox-manifest.json')
+				if (!existsSync(file)) return
+				const manifest = JSON.parse(readFileSync(file, 'utf8'))
+				for (const block of manifest.blocks ?? []) {
+					const properties = block.propsSchema?.properties
+					if (!properties) continue
+					for (const [name, title] of [
+						['space_before', 'Space above'],
+						['space_after', 'Space below'],
+					] as const) {
+						properties[name] = {
+							type: 'string',
+							title,
+							description: 'CSS margin (e.g. 2rem, -4rem). Negative values overlap.',
+							default: '0px',
+						}
+					}
+				}
+				writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`)
+			},
+		},
 		vue(),
 		bagelink({ workspace }),
 	],

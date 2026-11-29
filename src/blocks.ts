@@ -1,4 +1,5 @@
-import type { InjectionKey } from 'vue'
+import type { Component, InjectionKey } from 'vue'
+import { withSpacing } from './spacing'
 import * as ArticleView from './components/blocks/ArticleView.vue'
 import * as Bento from './components/blocks/Bento.vue'
 import * as CardGrid from './components/blocks/CardGrid.vue'
@@ -29,13 +30,25 @@ import { customBlockModules } from './generated/custom/index'
 
 export type BlockModules = Record<string, Record<string, unknown>>
 
+function withBlockSpacing(modules: BlockModules): BlockModules {
+	const result: BlockModules = {}
+	for (const [key, mod] of Object.entries(modules)) {
+		const component = mod.default as Component | undefined
+		// SiteTheme only emits head/style tags; a wrapper adds nothing there.
+		result[key] = component && key !== 'SiteTheme'
+			? { ...mod, default: withSpacing(component, key) }
+			: mod
+	}
+	return result
+}
+
 /** Eager module namespaces retain the named metadata emitted by the Blox Vite transform. */
-export const sharedBlockModules: BlockModules = {
+export const sharedBlockModules: BlockModules = withBlockSpacing({
 	ArticleView, Bento, BrandLogoGrid, CardGrid, CtaBand, EditorialSpotlight,
 	FeatureGrid, FeatureSplit, FormBlock, Hero, ImageMarquee, LogoStrip, Marquee, MediaHero,
 	PageHero, Pricing, QuoteList, SiteFooter, SiteHeader, SiteTheme, Stage,
 	StatsBand, Steps, Tiles, Timeline, VideoEmbed,
 	...customBlockModules,
-}
+})
 
 export const BLOCK_MODULES_KEY: InjectionKey<BlockModules> = Symbol('blox-renderer:block-modules')
