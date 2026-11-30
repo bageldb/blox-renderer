@@ -27,6 +27,7 @@ import * as EditorialSpotlight from './components/blocks/EditorialSpotlight.vue'
 import * as MediaHero from './components/blocks/MediaHero.vue'
 import * as VideoEmbed from './components/blocks/VideoEmbed.vue'
 import { customBlockModules } from './generated/custom/index'
+import { siteComponentModules } from './generated/site/index'
 
 export type BlockModules = Record<string, Record<string, unknown>>
 
@@ -49,6 +50,7 @@ export const sharedBlockModules: BlockModules = withBlockSpacing({
 	PageHero, Pricing, QuoteList, SiteFooter, SiteHeader, SiteTheme, Stage,
 	StatsBand, Steps, Tiles, Timeline, VideoEmbed,
 	...customBlockModules,
+	...siteComponentModules,
 })
 
 export const BLOCK_MODULES_KEY: InjectionKey<BlockModules> = Symbol('blox-renderer:block-modules')

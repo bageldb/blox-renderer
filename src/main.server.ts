@@ -4,7 +4,7 @@
 import process from 'node:process'
 import { createBloxSSREntry } from '@bagelink/blox/ssg'
 import { setupSiteApp } from './setup'
-import type { BlockModules } from './blocks'
+import { sharedBlockModules } from './blocks'
 import { resolveBloxApiEnv } from './env'
 import { BagelVue, RouterWrapper } from '@bagelink/vue'
 import App from './App.vue'
@@ -15,15 +15,14 @@ import '@bagelink/blox/style.css'
 import '@bagelink/blox/animation.css'
 import '@/styles/main.css'
 import '@/styles/blocks.css'
-
-const blocks = import.meta.glob('./components/blocks/*.vue', { eager: true }) as BlockModules
+import '@/generated/site/site.css'
 
 const websiteName = process.env.BLOX_WEBSITE_NAME ?? process.env.WEBSITE_NAME ?? 'blox'
 
 export const { render, prefetchResolve, configureBuildData } = createBloxSSREntry({
 	rootComponent: App,
 	createRouter,
-	modules: blocks as Record<string, any>,
+	modules: sharedBlockModules as Record<string, any>,
 	websiteName,
 	store: websiteName,
 	locale: 'en',
@@ -32,6 +31,6 @@ export const { render, prefetchResolve, configureBuildData } = createBloxSSREntr
 	plugins: [[BagelVue, {}]],
 	globalComponents: { RouterWrapper },
 	setup: (app) => {
-		setupSiteApp(app, blocks)
+		setupSiteApp(app, sharedBlockModules)
 	},
 })

@@ -35,11 +35,16 @@ defineBlock({
 			{ label: 'Show', value: true },
 			{ label: 'Hide', value: false },
 		], { default: true, display: 'btn' }),
+		// Hidden: inline playback is what every phone needs; no design decision here.
 		playsinline: $.select('Play inline on mobile', [
 			{ label: 'On', value: true },
 			{ label: 'Off', value: false },
-		], { default: true, display: 'btn' }),
-		modestbranding: $.select('Minimal YouTube branding', yesNo, { default: true, display: 'btn' }),
+		], { default: true, display: 'btn' }).hidden(),
+		// Hidden: YouTube deprecated it, and the embed sets it unconditionally.
+		modestbranding: $.select('Minimal YouTube branding', yesNo, {
+			default: true,
+			display: 'btn',
+		}).hidden(),
 		rel: $.select('Show related videos', [
 			{ label: 'No', value: false },
 			{ label: 'Yes', value: true },

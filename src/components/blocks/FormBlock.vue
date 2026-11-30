@@ -46,7 +46,8 @@ const schema = defineSchema<Props>({
 	kicker: $.text('Kicker'),
 	title: $.text('Title'),
 	body: $.textarea('Text'),
-	form_name: $.text('Form definition'),
+	// Hidden: the form key is wiring, not copy — set once, then leave alone.
+	form_name: $.text('Form definition').hidden(),
 	submit_label: $.text('Button'),
 	success_message: $.text('Confirmation message'),
 	fields: $.array('Fields', fieldSchema, { collapsible: true }),

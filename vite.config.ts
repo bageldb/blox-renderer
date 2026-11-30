@@ -29,14 +29,16 @@ export default defineConfig(({ isSsrBuild }) => ({
 					const properties = block.propsSchema?.properties
 					if (!properties) continue
 					for (const [name, title] of [
-						['space_before', 'Space above'],
-						['space_after', 'Space below'],
+						['space_before', 'Space above (rem)'],
+						['space_after', 'Space below (rem)'],
 					] as const) {
 						properties[name] = {
-							type: 'string',
+							type: 'number',
 							title,
-							description: 'CSS margin (e.g. 2rem, -4rem). Negative values overlap.',
-							default: '0px',
+							description: 'rem units — 1 = 16px. Negative values overlap the neighbouring block.',
+							default: 0,
+							multipleOf: 0.25,
+							'x-number-step': 0.25,
 						}
 					}
 				}
