@@ -21,7 +21,7 @@
     "dev": "vite",
     "build": "vite build && bun run build:prerender && bun run ssg && bun run assert:output",
     "build:prerender": "vite build --ssr",
-    "ssg": "blox-ssg /",
+    "ssg": "blox-ssg / --routes-cmd=\"bun scripts/prerender-routes.ts\"",
     "ssg:dev": "blox-ssg --mode=development",
     "ssg:local": "blox-ssg --mode=localhost",
     "assert:output": "test -f dist/index.html && test -f dist/.blox-manifest.json",

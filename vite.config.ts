@@ -13,7 +13,7 @@ export default defineConfig(({ isSsrBuild }) => ({
 			emitManifest: true,
 			// CMS-authored raw blocks live outside components/blocks; the
 			// manifest must describe them too so agents can use them.
-			manifestGlob: './src/{components/blocks,generated/custom}/*.vue',
+			manifestGlob: './src/{components,components/blocks,generated/custom}/*.vue',
 		}),
 		{
 			// Shared spacing is applied by the block wrapper, so declare it on
