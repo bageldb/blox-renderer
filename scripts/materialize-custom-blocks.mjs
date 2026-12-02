@@ -3,12 +3,15 @@
 // (SSR, type-checking, manifest metadata) and turns the site's stylesheets into
 // one bundled CSS file, all without a git push per edit.
 //
-// Two channels, one trust boundary: `custom_blocks` is the legacy per-site SFC
-// set, `files` is the newer path-based store (`theme.css`, `components/*.vue`).
-// Both end up in the same registry, so a component written as a file behaves
-// exactly like one written through set_custom_block.
+// The deploy artifact is "shared renderer + this site's overlay": published
+// files under `src/**`, `public/**` or root `index.html` are written at their
+// own path, exactly as if committed, so a site can change any source file it
+// owns at runtime. Loose root files (`theme.css`, `components/*.vue`) keep the
+// older pipeline — stylesheets concatenated, PascalCase components registered —
+// and `custom_blocks` rows remain a legacy channel. Same trust boundary for all
+// three: nothing escapes the tree, tooling files can never be overlaid.
 import { mkdir, readdir, unlink, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { dirname, resolve, sep } from 'node:path'
 
 const api = process.env.BLOX_API_URL
 const websiteId = process.env.BLOX_WEBSITE_ID
@@ -32,6 +35,84 @@ try {
   process.exit(1)
 }
 
+const root = resolve(import.meta.dirname, '..')
+
+// ---------------------------------------------------------------------------
+// Project tree: `src/**`, `public/**`, root `index.html` land at their own
+// path — the site can change any file it owns at runtime.
+// ---------------------------------------------------------------------------
+const SOURCE_SUFFIXES = [
+  '.vue',
+  '.ts',
+  '.js',
+  '.mjs',
+  '.css',
+  '.html',
+  '.json',
+  '.md',
+  '.svg',
+  '.txt',
+]
+const BLOCKED_SEGMENTS = new Set([
+  'node_modules',
+  '.git',
+  '.github',
+  '.netlify',
+  '.vite',
+  '.output',
+  'dist',
+])
+
+/** Null when the path must not be written; a repo-relative path otherwise. */
+function safePath(path) {
+  if (typeof path !== 'string' || !path) return null
+  if (path.startsWith('/') || path.includes('\\') || path.includes('\0')) return null
+  const parts = path.split('/')
+  if (
+    parts.some(
+      (part) => !part || part === '.' || part === '..' || BLOCKED_SEGMENTS.has(part),
+    )
+  ) {
+    return null
+  }
+  if (!SOURCE_SUFFIXES.some((suffix) => path.endsWith(suffix))) return null
+  return path
+}
+
+const bundleFiles = (Array.isArray(bundle.files) ? bundle.files : []).filter(
+  (file) => typeof file?.path === 'string',
+)
+const dropped = []
+const overlay = []
+for (const file of bundleFiles) {
+  const path = safePath(file.path)
+  if (!path) {
+    dropped.push(file.path)
+    continue
+  }
+  if (path.startsWith('src/') || path.startsWith('public/') || path === 'index.html') {
+    overlay.push({ ...file, path })
+  }
+}
+if (dropped.length) {
+  console.warn(`[site-source] ignored ${dropped.length} unsafe path(s): ${dropped.join(', ')}`)
+}
+for (const file of overlay) {
+  const target = resolve(root, file.path)
+  // Belt and braces: the resolved path must stay inside the repo.
+  if (!target.startsWith(root + sep)) {
+    console.warn(`[site-source] refused to write outside the tree: ${file.path}`)
+    continue
+  }
+  await mkdir(dirname(target), { recursive: true })
+  await writeFile(target, typeof file.content === 'string' ? file.content : '')
+}
+const overlayed = new Set(overlay.map((file) => file.path))
+console.log(`[site-source] overlaid ${overlay.length} project file(s)`)
+
+// ---------------------------------------------------------------------------
+// Legacy channel: loose root files — styles to bundle, components to compile.
+// ---------------------------------------------------------------------------
 const dir = resolve(import.meta.dirname, '../src/generated/custom')
 await mkdir(dir, { recursive: true })
 for (const file of await readdir(dir)) {
@@ -64,7 +145,7 @@ const componentsDir = resolve(siteDir, 'components')
 await mkdir(componentsDir, { recursive: true })
 
 const styles = files
-  .filter((file) => file.path.endsWith('.css'))
+  .filter((file) => file.path.endsWith('.css') && !overlayed.has(file.path))
   .sort((a, b) => a.path.localeCompare(b.path))
 await writeFile(
   resolve(siteDir, 'site.css'),
@@ -76,6 +157,7 @@ await writeFile(
 const siteComponents = files.filter(
   (file) =>
     file.path.endsWith('.vue') &&
+    !overlayed.has(file.path) &&
     /^[A-Z][A-Za-z0-9]{1,39}$/.test(
       (file.path.split('/').pop() ?? '').replace(/\.vue$/, ''),
     ),
