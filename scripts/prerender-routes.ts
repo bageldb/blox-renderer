@@ -32,6 +32,8 @@ type DynamicRoute = {
 type RouteSpec = {
 	store?: string
 	locale?: string
+	/** Exact paths to prerender, in addition to CMS pages. */
+	static?: string[]
 	dynamic?: DynamicRoute[]
 }
 
@@ -58,6 +60,9 @@ if (!store) {
 }
 
 const paths = new Set<string>()
+for (const path of spec.static ?? []) {
+	if (typeof path === 'string' && path.startsWith('/')) paths.add(path)
+}
 for (const route of spec.dynamic ?? []) {
 	if (!route.pattern?.startsWith('/') || !Array.isArray(route.collections)) {
 		throw new Error(`[prerender-routes] invalid dynamic route: ${JSON.stringify(route)}`)
