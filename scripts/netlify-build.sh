@@ -25,8 +25,16 @@ if [ -z "${BLOX_API_URL:-}" ]; then
 	echo "ERROR: BLOX_API_URL is not set — cannot generate dist/_redirects." >&2
 	exit 1
 fi
+# SSG has already written the site's CMS redirects. Preserve them and append
+# the runtime proxy rules; overwriting here would silently drop every redirect.
+if [ -f dist/_redirects ]; then
+	mv dist/_redirects dist/_redirects.site
+fi
 {
+	if [ -f dist/_redirects.site ]; then
+		cat dist/_redirects.site
+	fi
 	echo "/api/*  ${BLOX_API_URL}/:splat  200"
 	echo "/_blox_preview  /index.html  200"
-	echo "/demo-v2.html  /demo-v2.html  200"
 } > dist/_redirects
+rm -f dist/_redirects.site
