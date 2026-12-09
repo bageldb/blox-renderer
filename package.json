@@ -28,7 +28,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@bagelink/blox": "1.23.4",
+    "@bagelink/blox": "1.23.45",
     "@bagelink/sdk": "1.23.4",
     "@bagelink/vue": "1.23.4",
     "@bagelink/workspace": "1.23.4",
